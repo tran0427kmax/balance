@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<title>勤勉なトラ — BALANCE</title>
+<rect width="512" height="512" fill="#132735"/>
+<circle cx="256" cy="246" r="184" fill="#204452"/>
+<path d="m105 167 12-15m281 9 13 15" stroke="#79BAAD" stroke-width="9" stroke-linecap="round"/>
+<g stroke="#182327" stroke-width="12" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="150" cy="153" r="46" fill="#ffc846"/><circle cx="363" cy="153" r="46" fill="#ffc846"/>
+<circle cx="150" cy="153" r="20" fill="#fff1c8" stroke="none"/><circle cx="363" cy="153" r="20" fill="#fff1c8" stroke="none"/>
+<path d="M111 252C110 167 169 127 254 127S402 168 402 252c0 79-56 107-146 107s-145-28-145-107Z" fill="#ffc846"/>
+<path d="M220 239C197 240 177 256 177 283c0 26 19 42 47 46h62c29-4 47-19 47-46 0-27-18-42-41-44-14-1-24 4-36 9-13-6-23-10-36-9Z" fill="#fff5d9" stroke="none"/>
+<path d="M252 129v49m-26-39h60m-53 17h44M121 206l29 12m-42 19 29 9m247-40-29 12m42 19-29 9" fill="none"/>
+<path d="M243 267q13-9 26 0l-13 12Z" fill="#182327" stroke-width="5"/>
+<path d="M256 277q-9 14-21 5m21-5q9 14 21 5" fill="none" stroke-width="7"/>
+<rect x="157" y="202" width="78" height="53" rx="20" fill="none" stroke-width="11"/>
+<rect x="277" y="202" width="78" height="53" rx="20" fill="none" stroke-width="11"/>
+<path d="M235 221q21-14 42 0" fill="none" stroke-width="9"/>
+<path d="M198 222v8m116-8v8" stroke-width="12"/>
+<path d="M124 345q68-31 132 4 64-35 132-4l-21 77q-58-21-111 9-53-30-111-9Z" fill="#fff1c8"/>
+<path d="M256 349v81" stroke="#182327" stroke-width="8"/>
+<path d="m155 365 54 7m-48 14 34 5" stroke="#bd9a53" stroke-width="6"/>
+<path d="m280 382 12 11 22-24" fill="none" stroke="#117c67" stroke-width="10"/>
+<path d="m353 301-27 47-2 19 18-9 30-47Z" fill="#6dd1b7" stroke-width="8"/>
+<path d="M117 335q-9 21 13 32l21-7q14-7 10-20-5-17-20-15Zm282 0q9 21-13 32l-21-7q-14-7-10-20 5-17 20-15Z" fill="#ffc846" stroke-width="9"/>
+</g></svg>
