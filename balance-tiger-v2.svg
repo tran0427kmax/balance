@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 328 269">
+<title>帳簿をつけるトラ</title>
+<g stroke="#171510" stroke-width="10.5" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M69 79C39 59 45 19 73 13c24-6 48 10 53 32m84 0c7-24 32-39 56-29 28 12 30 48 6 66" fill="#ffc718"/>
+  <path d="M66 59c-10-17 5-36 23-28 8 3 13 9 15 15m123 3c4-11 20-20 32-13 11 6 13 19 5 29" fill="#fffdf6" stroke="none"/>
+  <path d="M29 136C30 73 98 38 164 38c75 0 132 38 136 97 4 58-39 81-136 81-94 0-137-25-135-80Z" fill="#ffca19"/>
+  <path d="M142 136c-17 0-34 13-40 35-9 33 15 43 62 43 43 0 68-9 60-41-5-22-21-37-39-37-9 0-14 3-21 8-8-5-14-8-22-8Z" fill="#fffdf6" stroke="none"/>
+  <path d="M133 54q30-7 56 5m-53 13q27-2 47 7m-26 12q5-21 18-47" fill="none" stroke-width="10"/>
+  <path d="M40 93c15-3 35 4 45 13-6 2-26-1-52 3m-4 23c17-4 34-3 44 1-6 6-27 7-43 15m256-56c-15-1-31 4-42 11 9 4 28 4 49 10m5 23c-12-6-33-7-46-4 9 8 21 9 45 20" fill="#171510" stroke-width="5"/>
+  <ellipse cx="125" cy="139" rx="9" ry="11" fill="#171510" stroke="none"/>
+  <ellipse cx="204" cy="140" rx="9" ry="11" fill="#171510" stroke="none"/>
+  <path d="M159 148q6-3 12 0c7 4-1 10-6 10-5 0-13-6-6-10Z" fill="#171510" stroke="none"/>
+  <path d="M164 156c-1 12-15 15-22 7m22-7c2 12 15 15 22 7" fill="none" stroke-width="6.5"/>
+  <path d="M51 208c28-17 84-18 113-2 31-16 81-16 114 2l-13 43c-35-8-74-5-101 10-26-15-63-18-101-10Z" fill="#fffdf6"/>
+  <path d="M164 208v50" stroke-width="7"/>
+  <path d="M78 224c17-3 31-3 46 1m-42 12q22-3 37 1" fill="none" stroke="#e4a816" stroke-width="5"/>
+  <path d="m193 231 11 9 22-20" fill="none" stroke="#358969" stroke-width="7"/>
+  <path d="m268 177 25-48 10-4 6 10-26 48-13 7Z" fill="#ffe5a4" stroke-width="7"/>
+  <path d="M51 195c-20 1-27 25-13 34 12 10 32 2 39-9 7-14-11-28-26-25Zm230-6c16 2 25 21 15 31-11 12-32 10-43-1-11-12 7-32 28-30Z" fill="#ffca19" stroke-width="9"/>
+</g>
+</svg>
