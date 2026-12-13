@@ -18,7 +18,9 @@
 .debtStats22{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}.debtStats22>div{padding:.65rem;border:1px solid var(--line,#607085);border-radius:.6rem}.debtStats22 strong,.debtStats22 small{display:block;overflow-wrap:anywhere}.debtStats22 strong{font-size:1.15rem}.debtBillRow22{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:.6rem;border-top:1px solid var(--line,#607085);padding:.6rem 0}.debtBillRow22 button,#debtStatements21 .edit192 button{width:auto;max-width:100%;margin:0}#debtStatements21 .edit192{display:flex;flex-wrap:wrap;gap:.45rem}#debtStatements21 summary,#routineList22 summary{cursor:pointer;padding:.35rem 0}#debtStatements21 section{padding:.55rem .75rem;margin:.3rem 0}#billEdit22:not(:empty){padding:.65rem 0;border-top:1px solid var(--line,#607085)}@media(max-width:380px){.debtStats22{grid-template-columns:1fr}.debtBillRow22{align-items:flex-start}}
 
 .paymentActions23{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin:.5rem 0}.paymentActions23 button{width:100%;min-height:54px;margin:0;font-weight:650;padding:.6rem;line-height:1.25;font-size:clamp(13px,4vw,16px);overflow-wrap:anywhere}.paymentActions23 button[aria-pressed=true]{border:2px solid var(--accent,#8bb4e8)}#payPick23{padding:.55rem .75rem}#payPick23 label{margin-top:0}#payPick23 select{min-height:44px;margin-bottom:0}#billForm>summary{display:none}#billForm,#debtForm,#expenseForm{scroll-margin-top:4rem}#billCompareDetails23>summary,#billHistoryPanel23>summary,#paymentHistory23>summary{min-height:38px;cursor:pointer}#payStatus23{padding:0 .4rem}#expenseForm input:not([type=hidden]),#debtForm input:not([type=checkbox]),#debtForm select,#billForm input{min-height:44px}#receiptOCRText,#billOCRText{font-size:14px}
-</style><main><header><h1><img src="icon-192.png" width="28" height="28" style="vertical-align:middle;margin-right:6px">BALANCE</h1><button onclick="cycleTheme()" id="mode">DARK</button><button class="guide-toggle" type="button" aria-label="操作ガイド" onclick="toggleGuide107()">？</button><small>Ver.2.4.0</small></header><div id="view"></div></main><nav id="nav"></nav><script>
+
+.monthNav25{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:end;gap:.5rem;margin:.5rem 0}.monthNav25 div{min-width:0}.monthNav25 button,.monthNav25 input{min-height:44px;margin:0;padding:.45rem}.monthActions25{display:flex;gap:.35rem;flex-wrap:wrap}.arrearsBadge25{display:block;font-weight:bold;color:var(--accent,#8bb4e8)}#arrearsPriority25{border:2px solid var(--accent,#8bb4e8)}#payMonth25{width:100%;box-sizing:border-box}
+</style><main><header><h1><img src="icon-192.png" width="28" height="28" style="vertical-align:middle;margin-right:6px">BALANCE</h1><button onclick="cycleTheme()" id="mode">DARK</button><button class="guide-toggle" type="button" aria-label="操作ガイド" onclick="toggleGuide107()">？</button><small>Ver.2.5.0</small></header><div id="view"></div></main><nav id="nav"></nav><script>
 const TEST192=false;const icons=['<path d="M3 11 12 3 21 11V21H15V14H9V21H3Z"/>','<rect x="3" y="5" width="18" height="15" rx="3"/><path d="M16 11h5v5h-5z"/>','<path d="M5 21 6 14 11 7 10 2 15 6 19 5 18 10 22 16 18 19 13 16 12 21Z"/><circle cx="16" cy="11" r=".6"/>','<path d="M3 3v18h18M6 16l5-5 4 3 6-9"/>','<circle cx="12" cy="12" r="4"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4M5 5l3 3m8 8 3 3M5 19l3-3m8-8 3-3"/>'];const names=['HOME','PAYMENT','Keiba','DEBT','SETTINGS'];let page=0,period=1;const yen=n=>'¥'+n.toLocaleString('ja-JP');const card=(a,b)=>`<section><small>${a}</small><strong class="big">${b}</strong></section>`;const demo='<p class="notice">画面確認用のサンプルです。資金計算・支出実績保存は未実装です。給与設定・固定費・請求書は端末保存できます。</p>';function go(i){if(page===4&&i!==4&&!persistSettings191(false)){alert("給与日または保存状態を確認してください");return}page=i;render()}function render(){document.querySelector('#nav').innerHTML=names.map((n,i)=>`<button class="${page===i?'active':''}" onclick="go(${i})" ${i===2?'style="color:#79ad9a"':''}><svg viewBox="0 0 24 24">${icons[i]}</svg>${n}</button>`).join('');let h='';if(page===0)h=homeUI();if(page===1)h=paymentUI();if(page===2)h=`<h2 class="green">Keiba ／ 競馬資金管理</h2><section class="racebox"><h2>THIS WEEK'S RACES</h2><div id="weekraces"></div></section>${card('今週の購入上限残額（例）','¥9,000')}<section><h2>RACE RECORD ／ 収支登録</h2><div class="grid"><div><label>開催日</label><input id="rdate" type="date" onchange="raceOptions(true)"></div><div><label>ランク</label><select id="rank" onchange="raceOptions(false)">${categories.map(x=>`<option>${x}</option>`).join('')}</select></div></div><label>レース名</label><select id="race" onchange="manualRace()"></select><input id="manualrace" placeholder="競馬場・レース名・番号" hidden>${amount('購入金額','buy')}<input id="pay" type="hidden" value=""><div class="row"><small>レース収支</small><b id="net">未確定</b></div><p class="notice">登録機能は未実装</p></section><section><h2>今週の登録実績</h2><small>表示例：阪神C　−¥3,000</small></section><details><summary>年間成績表</summary><table><tr><th>区分</th><th>購入数</th><th>勝利数</th><th>勝率</th></tr>${[...categories,'TOTAL'].map(n=>`<tr><td>${n}</td><td>0</td><td>0</td><td>—</td></tr>`).join('')}</table><table><tr><th>区分</th><th>購入額</th><th>払戻額</th><th>収支</th></tr>${[...categories,'TOTAL'].map(n=>`<tr><td>${n}</td><td>0</td><td>0</td><td>0</td></tr>`).join('')}</table></details>`;if(page===3)h=`<h2>DEBT ／ 借金・ローン管理</h2>${card('返済残高（例）','¥350,000')}<div class="grid">${card('今月返済予定','¥30,000')}${card('繰上返済','¥0')}</div><section><h2>返済状況</h2><div class="bar"><span></span></div><p>完済予測・滞納繰越・返済履歴</p><small>計算機能は今後実装</small></section>`;if(page===4)h=`<h2>SETTINGS ／ 基本設定</h2><section><h2>給与・予算</h2><label>給与日</label><input id="salaryDay" type="number" value="15" min="1" max="31"><label>標準手取り</label><input id="salary" type="number" min="0" placeholder="金額"><label>平日基準予算</label><input id="weekday" type="number" min="0" placeholder="金額"><button class="primary wide" onclick="saveSettings()">設定を保存</button></section><section id="calendar196"><h2>年間カレンダー</h2></section><section><h2>固定費・ローン設定</h2><label>名称</label><input id="fixedName"><label>支払日</label><input id="fixedDay" type="number" min="1" max="31" value="15"><label>適用開始月</label><input id="fixedStart" type="month"><label>月額（円）</label><input id="fixedAmount" type="number" min="0"><button class="primary wide" onclick="addFixed()">固定費を追加</button><div id="fixedList"></div></section>`;document.querySelector('#view').innerHTML=h;if(page===1){billPhoto='';billEdit=null;showBills();showExpenses()}if(page===2)initRace();if(page===4){loadSettings();extraSettings()}applyAppearance()}function amount(label,id){return `<label>${label}（円）</label><div class="row amount196"><button onclick="step('${id}',-100)">−</button><input id="${id}" type="number" min="0" placeholder="${id==='pay'?'未確定':'0'}" oninput="net()"><button onclick="step('${id}',100)">＋</button></div>`}function step(id,n){let e=document.getElementById(id);e.value=Math.max(0,num(id)+n);net()}function net(){let p=document.querySelector('#pay').value;document.querySelector('#net').textContent=p===''?'未確定':yen(Number(p)-Number(document.querySelector('#buy').value))}function oldTheme(light){document.body.classList.toggle('light',light);try{localStorage.setItem('test192-balance-theme',light?'light':'dark')}catch{}}const categories=['G1','重賞','平場','海外','地方'];const raceMaster=[["2026-12-06", "G1", "チャンピオンズC"], ["2026-12-13", "G1", "阪神ジュベナイルF"], ["2026-12-20", "G1", "朝日杯フューチュリティS"], ["2026-12-26", "G1", "中山大障害"], ["2026-12-26", "G1", "ホープフルS"], ["2026-12-27", "G1", "有馬記念"], ["2026-12-05", "重賞", "ステイヤーズS"], ["2026-12-05", "重賞", "鳴尾記念"], ["2026-12-12", "重賞", "中日新聞杯"], ["2026-12-13", "重賞", "カペラS"], ["2026-12-19", "重賞", "ターコイズS"], ["2026-12-26", "重賞", "阪神C"], ["2026-12-13", "海外", "香港ヴァーズ"], ["2026-12-13", "海外", "香港スプリント"], ["2026-12-13", "海外", "香港マイル"], ["2026-12-13", "海外", "香港カップ"], ["2026-12-02", "地方", "勝島王冠"], ["2026-12-03", "地方", "ジェムストーン賞"], ["2026-12-04", "地方", "レジェンドハンター記念"], ["2026-12-06", "地方", "フォーマルハウト賞"], ["2026-12-08", "地方", "北上川大賞典"], ["2026-12-09", "地方", "船橋記念"], ["2026-12-09", "地方", "園田金盃"], ["2026-12-13", "地方", "中日杯"], ["2026-12-13", "地方", "九州産グランプリ"], ["2026-12-16", "地方", "全日本2歳優駿"], ["2026-12-20", "地方", "佐賀2歳優駿"], ["2026-12-23", "地方", "ゴールドカップ"], ["2026-12-23", "地方", "名古屋大賞典"], ["2026-12-24", "地方", "兵庫ゴールドトロフィー"], ["2026-12-26", "地方", "金の鞍賞"], ["2026-12-27", "地方", "金杯"], ["2026-12-27", "地方", "金沢ファンセレクトカップ2026"], ["2026-12-27", "地方", "中島記念"], ["2026-12-29", "地方", "ヤングチャンピオンシップ"], ["2026-12-29", "地方", "東京大賞典"], ["2026-12-30", "地方", "ばんえいダービー"], ["2026-12-30", "地方", "東京シンデレラマイル"], ["2026-12-30", "地方", "ライデンリーダー記念"], ["2026-12-31", "地方", "桐花賞"], ["2026-12-31", "地方", "東京2歳優駿牝馬"], ["2026-12-31", "地方", "東海ゴールドカップ"], ["2026-12-31", "地方", "園田ジュニアカップ"], ["2026-12-31", "地方", "高知県知事賞"]];function today(){return new Date().toLocaleDateString('sv-SE')}function el(id){return document.getElementById(id)}function initRace(){let d=new Date().toLocaleDateString('sv-SE'),end=new Date(d+'T12:00:00');end.setDate(end.getDate()+(7-end.getDay())%7);let last=end.toLocaleDateString('sv-SE');let start=addDays(d,-((new Date(d+'T12:00:00').getDay()+6)%7));let list=raceMaster.filter(r=>r[0]>=start&&r[0]<=last).sort((a,b)=>categories.indexOf(a[1])-categories.indexOf(b[1])||a[0].localeCompare(b[0]));let first=list.find(r=>r[0]>=d);el('rdate').min='1900-01-01';el('rdate').max='9999-12-31';el('rdate').value=lastRaceDate24||first?.[0]||d;el('rank').value=first?first[1]:'平場';let featured=list.filter(r=>r[1]==='G1'||r[1]==='重賞'||r[1]==='海外'||(r[1]==='地方'&&['全日本2歳優駿','東京大賞典'].includes(r[2])));let box=el('weekraces');box.replaceChildren();box.className='featured-columns112';const grade=r=>r[1]==='G1'||r[1]==='海外'||r[2]==='東京大賞典'?1:r[1]==='地方'?2:['ステイヤーズS','阪神C'].includes(r[2])?2:3;for(const [heading,rows] of [['JRA',featured.filter(r=>['G1','重賞'].includes(r[1]))],['地方・海外',featured.filter(r=>['地方','海外'].includes(r[1]))]]){let col=document.createElement('div');let title=document.createElement('b');title.textContent=heading;col.append(title);let hdr=document.createElement('div');hdr.className='featured-line112';for(let v of ['日付','クラス','レース名']){let c=document.createElement('span');c.textContent=v;hdr.append(c)}col.append(hdr);let top=rows.sort((a,b)=>grade(a)-grade(b)||a[0].localeCompare(b[0])).slice(0,3);for(let i=0;i<3;i++){let line=document.createElement('div');line.className='featured-line112';let r=top[i];for(const value of r?[r[0].slice(5).replace('-','/'),r[1],r[2]]:['','','—']){let cell=document.createElement('span');cell.textContent=value;line.append(cell)}col.append(line)}box.append(col)}raceOptions(false)}function raceOptions(change){if(change&&date21(el('rdate').value))lastRaceDate24=el('rdate').value;let rows=raceMaster.filter(r=>r[0]===el('rdate').value);if(change&&rows.length)el('rank').value=rows.sort((a,b)=>categories.indexOf(a[1])-categories.indexOf(b[1]))[0][1];let s=el('race'),rank=el('rank').value;s.replaceChildren();if(rank!=='平場')rows.filter(r=>r[1]===rank).forEach(r=>s.add(new Option(r[2],r[2])));if(!s.options.length)for(let i=1;i<=12;i++)s.add(new Option('第'+i+'レース','第'+i+'レース'));s.add(new Option('手入力','manual24'));manualRace()}function manualRace(){let x=el('manualrace');if(x)x.hidden=el('race').value!=='manual24';}function debtCalc(){let a=+el('actual').value,p=+el('planned').value,f=+el('fee').value;el('debtresult').textContent=f>a?'費用が支払額を超えています':'差額 '+yen(a-p)+' ／ 元金 '+yen(a-f)}function read(k,f){try{return JSON.parse(localStorage.getItem('test192-'+k))??f}catch{return f}}function write(k,v){try{localStorage.setItem('test192-'+k,JSON.stringify(v));return true}catch{alert('保存できませんでした');return false}}function saveSettings(){let d=+el('salaryDay').value,s=+el('salary').value,w=+el('weekday').value;if(!Number.isInteger(d)||d<1||d>31||s<0||w<0)return alert('入力値を確認してください');if(write('balance-settings',{d,s,w}))alert('保存しました')}function loadSettings(){let s=read('balance-settings',{});el('salaryDay').value=s.d??15;el('salary').value=s.s??'';el('weekday').value=s.w??'';showFixed()}function showFixed(){let root=el('fixedList');root.replaceChildren();read('balance-fixed',[]).forEach((x,i)=>{let row=document.createElement('div');row.className='row';let t=document.createElement('span');t.textContent=x.name+' '+yen(x.amount)+' / '+(x.day||15)+'日'+(x.end?'（終了 '+x.end+'）':'');let b=document.createElement('button');b.textContent='削除';b.onclick=()=>{let a=read('balance-fixed',[]);a[i].end=today().slice(0,7);write('balance-fixed',a);showFixed()};row.append(t,b);root.append(row)})}function addFixed(){let name=el('fixedName').value.trim(),amount=+el('fixedAmount').value;if(!name||amount<=0)return alert('名称と金額を入力してください');let a=read('balance-fixed',[]);a.push({name,amount,day:Math.min(31,Math.max(1,+el("fixedDay").value||15)),start:el("fixedStart").value||today().slice(0,7)});if(write('balance-fixed',a)){el('fixedName').value='';el('fixedAmount').value='';showFixed()}}let billPhoto='',billEdit=null;
 const billFields=[['issuer','請求元'],['amount','請求金額（円）','number'],['due','支払期限','date'],['bank','銀行名'],['branch','支店名・番号'],['kind','口座種別'],['account','口座番号'],['holder','口座名義'],['sender','振込人名義指定']];
 function billsUI(){return `<section id="billArea23"><h2>請求書・払込用紙</h2><div id="billSummary"></div><div id="billList"></div><details id="billForm"><summary>＋ 請求書撮影・登録</summary><label>請求書画像</label><input id="billFile" type="file" accept="image/*" capture="environment" onchange="photoBill(this)"><img id="billPreview" hidden style="max-width:100%;margin-top:10px"><p class="notice">画像を読み取り、候補を確認・修正してください。</p><button type="button" onclick="runOCR106('bill')">画像を読み取る</button><p id="billOCRStatus" role="status"></p><textarea id="billOCRText" placeholder="読み取り原文（確認用）" rows="4"></textarea>${billFields.slice(0,3).map(([k,l,t])=>`<label for="bill_${k}">${l}</label><input id="bill_${k}" type="${k==='amount'?'text':t||'text'}" ${k==='amount'?'inputmode="numeric" placeholder="金額"':''}>`).join('')}<details><summary>振込情報（任意）</summary>${billFields.slice(3).map(([k,l,t])=>`<label for="bill_${k}">${l}</label><input id="bill_${k}" type="${t||'text'}">`).join('')}</details><div class="row"><button type="button" onclick="cancelBill23()">取消</button><button class="primary" onclick="saveBill()">請求書を保存</button></div></details><details><summary>支払済み履歴</summary><div id="billHistory"></div></details></section>`}
@@ -27,7 +29,7 @@ function resetBill(){billEdit=null;billPhoto='';billFields.forEach(([k])=>el('bi
 function saveBill(){let b={};billFields.forEach(([k])=>b[k]=el('bill_'+k).value.trim());b.amount=Number(String(b.amount).replace(/,/g,''));if(!b.issuer||!Number.isSafeInteger(b.amount)||b.amount<=0||!b.due)return alert('請求元・金額・期限を確認してください');let a=read('balance-bills',[]),old=a.find(x=>x.id===billEdit);b={...old,...b,id:old?.id||crypto.randomUUID(),photo:billPhoto,loanInvoice:old?!!old.loanInvoice:true,paid:old?.paid||false};if(old)a=a.map(x=>x.id===b.id?b:x);else a.push(b);if(write('balance-bills',a)){resetBill();showBills();el('billForm').hidden=true;el('payCategory23').value='';payKind23='';feedback23('請求書を保存しました。支払済みにはしていません。');}}
 function editBill(b){openPayment('bill');billEdit=b.id;billPhoto=b.photo||'';billFields.forEach(([k])=>el('bill_'+k).value=b[k]??'');el('billPreview').hidden=!billPhoto;if(billPhoto)el('billPreview').src=billPhoto;el('billForm').open=true;el('billForm').scrollIntoView()}
 async function copyBill(s){try{await navigator.clipboard.writeText(s);alert('コピーしました')}catch{prompt('以下をコピーしてください',s)}}
-function showBills(){let a=read('balance-bills',[]).sort((x,y)=>x.due.localeCompare(y.due)),unpaid=a.filter(x=>!x.paid);el('billSummary').textContent=`未払い ${unpaid.length}件 ／ ${yen(unpaid.reduce((s,x)=>s+x.amount,0))}`;for(let [id,list] of [['billList',unpaid],['billHistory',a.filter(x=>x.paid)]]){let root=el(id);root.replaceChildren();for(let b of list){let d=document.createElement('details'),s=document.createElement('summary'),days=Math.round((Date.parse(b.due)-Date.parse(today()))/86400000);s.textContent=`${b.issuer}　${yen(b.amount)}　${b.paid?'支払済':days<0?'期限超過':days===0?'本日期限':'残り'+days+'日'}`;s.style.color=b.paid?'#79ad9a':days<=0?'#df7777':days<=3?'#e68b42':days<=7?'#d4a34f':'var(--accent)';d.append(s);for(let [k,l] of billFields){let row=document.createElement('div');row.className='row';let t=document.createElement('span');t.textContent=l+'：'+(b[k]||'未入力');row.append(t);if(b[k]){let c=document.createElement('button');c.textContent='コピー';c.onclick=()=>copyBill(String(b[k]));row.append(c)}d.append(row)}if(b.photo){let im=document.createElement('img');im.src=b.photo;im.style.maxWidth='100%';d.append(im)}let note=document.createElement('p');note.className='notice';note.textContent='振込前に原本と照合してください。自動振込は行いません。';d.append(note);for(let [label,fn] of [['一括コピー',()=>copyBill(billFields.map(([k,l])=>l+'：'+(b[k]??'')).join('\n'))],['編集',()=>editBill(b)],[b.loanInvoice?'返済予定と照合':b.paid?'未払いに戻す':'支払い完了',()=>{if(b.loanInvoice){const panel=el('billCompareDetails23');panel.open=true;panel.scrollIntoView();return;}if(confirm('支払状態を変更しますか？')){b.paid=!b.paid;b.paidDate=b.paid?today():null;if(write('balance-bills',a))showBills()}}],['削除',()=>{if(confirm('請求書を削除しますか？')&&write('balance-bills',a.filter(x=>x.id!==b.id)))showBills()}]]){let bt=document.createElement('button');bt.textContent=label;bt.style.margin='4px';bt.onclick=fn;d.append(bt)}root.append(d)}}}
+function showBills(){let a=read('balance-bills',[]).sort((x,y)=>x.due.localeCompare(y.due)),unpaid=a.filter(x=>!x.paid);el('billSummary').textContent=`未払い ${unpaid.length}件 ／ ${yen(unpaid.reduce((s,x)=>s+x.amount,0))}`;for(let [id,list] of [['billList',unpaid],['billHistory',a.filter(x=>x.paid)]]){let root=el(id);root.replaceChildren();for(let b of list){let d=document.createElement('details'),s=document.createElement('summary'),days=Math.round((Date.parse(b.due)-Date.parse(today()))/86400000);s.textContent=`${b.issuer}　${yen(b.amount)}　${b.paid?'支払済':days<0?'期限超過':days===0?'本日期限':'残り'+days+'日'}`;s.style.color=b.paid?'#79ad9a':days<=0?'#df7777':days<=3?'#e68b42':days<=7?'#d4a34f':'var(--accent)';d.append(s);for(let [k,l] of billFields){let row=document.createElement('div');row.className='row';let t=document.createElement('span');t.textContent=l+'：'+(b[k]||'未入力');row.append(t);if(b[k]){let c=document.createElement('button');c.textContent='コピー';c.onclick=()=>copyBill(String(b[k]));row.append(c)}d.append(row)}if(b.photo){let im=document.createElement('img');im.src=b.photo;im.style.maxWidth='100%';d.append(im)}let note=document.createElement('p');note.className='notice';note.textContent='振込前に原本と照合してください。自動振込は行いません。';d.append(note);for(let [label,fn] of [['一括コピー',()=>copyBill(billFields.map(([k,l])=>l+'：'+(b[k]??'')).join('\n'))],['編集',()=>editBill(b)],[b.loanInvoice?'返済予定と照合':b.paid?'未払いに戻す':'支払い完了',()=>{if(b.loanInvoice){const panel=el('billCompareDetails23');panel.open=true;panel.scrollIntoView();return;}if(confirm('支払状態を変更しますか？')){b.paid=!b.paid;b.paidDate=b.paid?today():null;if(write('balance-bills',a)){showBills();refreshMonthSummary25()}}}],['削除',()=>{if(confirm('請求書を削除しますか？')&&write('balance-bills',a.filter(x=>x.id!==b.id)))showBills()}]]){let bt=document.createElement('button');bt.textContent=label;bt.style.margin='4px';bt.onclick=fn;d.append(bt)}root.append(d)}}}
 
 
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -39,12 +41,12 @@ function dayType(d){let l=read('balance-leave',[]).find(x=>d>=x.start&&d<=x.end)
 function expenses(){return read('balance-expenses',[])}
 function budget(d){let s=read('balance-settings',{}),[a,b]=bounds(d,s.d||15),days=daysBetween(a,b),fixed=0;for(let f of read('balance-fixed',[])){for(let t of days){let x=new Date(t+'T12:00:00');if(t===payday(x.getFullYear(),x.getMonth(),f.day||15)&&(!f.start||t.slice(0,7)>=f.start)&&(!f.end||t.slice(0,7)<f.end))fixed+=f.amount}}let bills=read('balance-bills',[]),billCost=bills.filter(x=>!x.paid&&x.due>=a&&x.due<b||x.paid&&x.paidDate>=a&&x.paidDate<b).reduce((n,x)=>n+x.amount,0);let free=(s.s||0)-fixed-billCost,base=days.reduce((n,t)=>n+(dayType(t).type==='平日'?(s.w||0):dayType(t).budget||0),0),holidays=days.filter(t=>dayType(t).type==='休日').length,holiday=holidays?Math.max(0,Math.floor((free-base)/holidays)):0;let plan=t=>dayType(t).type==='平日'?(s.w||0):dayType(t).type==='休日'?holiday:dayType(t).budget||0;let spent=t=>expenses().filter(x=>x.date===t).reduce((n,x)=>n+x.amount,0);let weekStart=addDays(d,-((new Date(d+'T12:00:00').getDay()+6)%7)),weekEnd=addDays(weekStart,7),week=days.filter(t=>t>=weekStart&&t<weekEnd),past=days.filter(t=>t<weekStart).reduce((n,t)=>n+plan(t)-spent(t),0),weekRemaining=week.reduce((n,t)=>n+plan(t)-spent(t),0)+past,monthRemaining=free-days.reduce((n,t)=>n+spent(t),0),remainingDays=week.filter(t=>t>=d).length,adjust=Math.floor((past+week.filter(t=>t<d).reduce((n,t)=>n+plan(t)-spent(t),0))/Math.max(1,remainingDays));return {a,b,days,week,free,fixed,billCost,holiday,plan,spent,weekRemaining,monthRemaining,daily:plan(d)+adjust-spent(d),shortfall:Math.max(0,base-free),configured:s.s!==undefined}}
 function homeUI(){let d=today(),q=budget(d),s=read('balance-settings',{}),year=d.slice(0,4),annual=expenses().filter(x=>x.date.startsWith(year)).reduce((n,x)=>n+x.amount,0);return `<div class="tabs">${['日','週','月','年'].map((n,i)=>`<button class="${period===i?'active':''}" onclick="period=${i};render()">${n}</button>`).join('')}</div>${card(['本日予算残額','今週の予算残額','給与期間の自由予算残額','年間支出実績（変動費）'][period],q.configured?yen([q.daily,q.weekRemaining,q.monthRemaining,annual][period]):'設定待ち')}<p class="notice">給与期間 ${q.a} ～ ${addDays(q.b,-1)} ／ 年表示は登録済み変動費のみ</p><div class="grid">${card('平日基準予算',yen(s.w||0))}${card('休日基準予算',yen(q.holiday))}${card('固定費予定',yen(q.fixed))}${card('請求書予定・実績',yen(q.billCost))}</div>${q.shortfall?`<p>必要予算不足：${yen(q.shortfall)}</p>`:''}<section><h2>WEEKLY BUDGET</h2>${q.week.map(t=>`<div class="row"><small>${t.slice(5).replace('-','/')} ${dayType(t).type}</small><b>${yen(q.plan(t)-q.spent(t))}</b></div>`).join('')}</section><p class="notice">暫定計算：請求書と固定費の紐付け、祝日自動判定、返済・競馬連動は未対応。重複する請求書は固定費に登録しないでください。</p>`}
-function paymentUI(){return `<h2>PAYMENT</h2><div class="paymentActions23"><button type="button" id="payPhoto23" aria-pressed="false">撮影で取り込み</button><button type="button" id="payManual23" aria-pressed="false">支払登録</button></div><section id="payPick23" hidden><label for="payCategory23">区分</label><select id="payCategory23"><option value="">区分を選ぶ</option><option value="食費">食費</option><option value="交通費">交通</option><option value="趣味">趣味</option><option value="その他">その他</option><option value="loan">ローン返済</option></select></section><p id="payStatus23" class="notice" role="status" hidden></p><section id="expenseForm" hidden><h2 id="expenseTitle23">日常の支払い</h2><label for="edate">支払日</label><input id="edate" type="date"><input id="ecat" type="hidden" value="食費"><label for="eamount">支払額（円）</label><input id="eamount" type="text" inputmode="numeric" placeholder="金額"><label for="ememo">メモ（任意）</label><input id="ememo"><div id="receiptArea" hidden><label>レシート画像（確認用）</label><input type="file" accept="image/*" capture="environment" onchange="previewReceipt(this)"><img id="receiptPreview" style="max-width:100%"><button type="button" onclick="runOCR106('receipt')">画像を読み取る</button><p id="receiptOCRStatus" role="status"></p><textarea id="receiptOCRText" placeholder="読み取り原文（確認用）" rows="4"></textarea><small>候補を確認してから保存してください。画像保存は未対応。</small></div><button class="primary wide" onclick="saveExpense()">支払を保存</button></section><section id="debtForm" hidden></section>${billsUI()}<details id="paymentHistory23"><summary>支出・支払履歴</summary><div id="expenseHistory"></div><div id="directLoanHistory23"></div></details>`}
+function paymentUI(){return `<h2>PAYMENT</h2><div class="paymentActions23"><button type="button" id="payPhoto23" aria-pressed="false">撮影で取り込み</button><button type="button" id="payManual23" aria-pressed="false">支払登録</button></div><section id="payPick23" hidden><label for="payCategory23">区分</label><select id="payCategory23"><option value="">区分を選ぶ</option><option value="食費">食費</option><option value="交通費">交通</option><option value="趣味">趣味</option><option value="その他">その他</option><option value="loan">ローン返済</option></select></section><p id="payStatus23" class="notice" role="status" hidden></p><section id="expenseForm" hidden><h2 id="expenseTitle23">日常の支払い</h2><label for="edate">支払日</label><input id="edate" type="date"><input id="ecat" type="hidden" value="食費"><label for="eamount">支払額（円）</label><input id="eamount" type="text" inputmode="numeric" placeholder="金額"><label for="ememo">メモ（任意）</label><input id="ememo"><div id="receiptArea" hidden><label>レシート画像（確認用）</label><input type="file" accept="image/*" capture="environment" onchange="previewReceipt(this)"><img id="receiptPreview" style="max-width:100%"><button type="button" onclick="runOCR106('receipt')">画像を読み取る</button><p id="receiptOCRStatus" role="status"></p><textarea id="receiptOCRText" placeholder="読み取り原文（確認用）" rows="4"></textarea><small>候補を確認してから保存してください。画像保存は未対応。</small></div><button class="primary wide" onclick="saveExpense()">支払を保存</button></section><section id="debtForm" hidden></section>${billsUI()}<details id="paymentHistory23"><summary>月別の支払明細</summary><div class="monthNav25"><button type="button" id="payPrev25">‹ 前月</button><div><label for="payMonth25">明細の月</label><input id="payMonth25" type="month"></div><button type="button" id="payNext25">翌月 ›</button></div><div id="paymentMonthSummary25"></div><div id="expenseHistory"></div><div id="directLoanHistory23"></div><div id="paidBillHistory25"></div></details>`}
 function openPayment(k){el('expenseForm').hidden=!['receipt','expense'].includes(k);el('debtForm').hidden=k!=='debt';el('receiptArea').hidden=k!=='receipt';el('edate').value=today();expenseEdit=null;if(k==='bill'){el('billForm').open=true;el('billForm').scrollIntoView()}else (k==='debt'?el('debtForm'):el('expenseForm')).scrollIntoView()}
 function previewReceipt(i){if(i.files[0])el('receiptPreview').src=URL.createObjectURL(i.files[0])}
-let expenseEdit=null;function saveExpense(){let date=el('edate').value,amount=num('eamount');if(!date||!Number.isSafeInteger(amount)||amount<=0)return alert('日付・金額を確認');let a=expenses(),x={id:expenseEdit||crypto.randomUUID(),date,amount,cat:el('ecat').value,memo:el('ememo').value};if(expenseEdit)a=a.map(v=>v.id===expenseEdit?x:v);else a.push(x);if(write('balance-expenses',a)){expenseEdit=null;el('expenseForm').hidden=true;el('eamount').value='';el('ememo').value='';showExpenses();el('payCategory23').value='';payKind23='';feedback23('支払いを保存しました。');}}
-function showExpenses(){el('expenseHistory').innerHTML=expenses().sort((a,b)=>b.date.localeCompare(a.date)).map(x=>`<div class="row"><span>${esc(x.date)} ${esc(x.cat)} ${esc(x.memo)}<br>${yen(x.amount)}</span><button onclick="editExpense('${x.id}')">編集</button><button onclick="deleteExpense('${x.id}')">削除</button></div>`).join('')||'登録なし'}
-function editExpense(id){let x=expenses().find(v=>v.id===id);if(!x)return;openPayment('expense',x.cat);expenseEdit=id;el('edate').value=x.date;el('ecat').value=x.cat;el('eamount').value=x.amount;el('ememo').value=x.memo}function deleteExpense(id){if(confirm('削除しますか？')&&write('balance-expenses',expenses().filter(x=>x.id!==id)))showExpenses()}
+let expenseEdit=null;function saveExpense(){let date=el('edate').value,amount=num('eamount');if(!date||!Number.isSafeInteger(amount)||amount<=0)return alert('日付・金額を確認');let a=expenses(),x={id:expenseEdit||crypto.randomUUID(),date,amount,cat:el('ecat').value,memo:el('ememo').value};if(expenseEdit)a=a.map(v=>v.id===expenseEdit?x:v);else a.push(x);if(write('balance-expenses',a)){expenseEdit=null;el('expenseForm').hidden=true;el('eamount').value='';el('ememo').value='';paintMonth25(date.slice(0,7));el('paymentHistory23').open=true;el('payCategory23').value='';payKind23='';feedback23('支払いを保存しました。');}}
+function showExpenses(){const selected=paymentMonth25();el('expenseHistory').innerHTML=expenses().filter(x=>x.date?.slice(0,7)===selected).sort((a,b)=>b.date.localeCompare(a.date)).map(x=>`<div class="row"><span>${esc(x.date)} ${esc(x.cat)} ${esc(x.memo)}<br>${yen(x.amount)}</span><button onclick="editExpense('${x.id}')">編集</button><button onclick="deleteExpense('${x.id}')">削除</button></div>`).join('')||'登録なし'}
+function editExpense(id){let x=expenses().find(v=>v.id===id);if(!x)return;openPayment('expense',x.cat);expenseEdit=id;el('edate').value=x.date;el('ecat').value=x.cat;el('eamount').value=x.amount;el('ememo').value=x.memo}function deleteExpense(id){if(confirm('削除しますか？')&&write('balance-expenses',expenses().filter(x=>x.id!==id))){showExpenses();refreshMonthSummary25();}}
 function theme(v){let m=typeof v==='boolean'?(v?'light':'dark'):v;document.body.classList.remove('light','outdoor');if(m!=='dark')document.body.classList.add(m);localStorage.setItem('test192-balance-theme',m);el('mode').textContent=m==='outdoor'?'屋外':m.toUpperCase()}function cycleTheme(){let a=['dark','light','outdoor'];theme(a[(a.indexOf(localStorage.getItem('test192-balance-theme'))+1)%3]);applyAppearance()}
 function extraSettings(){el('fixedStart').value=today().slice(0,7);let root=document.createElement('section');root.innerHTML=`<h2>年間カレンダー</h2><label>区分</label><select id="ltype"><option>長期休暇</option><option>有給休暇</option><option>休日</option></select><label>開始日</label><input id="lstart" type="date"><label>終了日</label><input id="lend" type="date"><label>1日予算（休日は自動）</label><input id="lbudget" type="number" min="0" value="0"><button onclick="saveLeave()">追加</button><div id="leaveList"></div><div id="appearance196"><h2>APPEARANCE／外観設定</h2><details><summary>背景画像のカスタマイズ</summary><label>適用画面</label><select id="artPage" onchange="loadArt()">${names.map((n,i)=>`<option value="${i}">${n}</option>`).join('')}<option value="all">全画面共通</option></select><label>画像</label><input type="file" accept="image/*" onchange="artFile(this)"><label>画像の濃さ</label><input id="artOpacity" type="range" min="0" max="100" value="25"><label>カードの明るさ</label><input id="artBright" type="range" min="0" max="100" value="80"><label>加工</label><select id="artFilter"><option value="none">オリジナル</option><option value="grayscale(1)">モノクロ</option><option value="sepia(1)">セピア</option></select><label>位置</label><select id="artPosition"><option>center</option><option>left</option><option>right</option><option>top</option><option>bottom</option></select><button onclick="saveArt()">保存</button> <button onclick="resetArt()">初期化</button><p class="notice">画像は端末内に保存されます。</p></details><div class="tabs"><button onclick="theme('dark')">DARK</button><button onclick="theme('light')">LIGHT</button><button onclick="theme('outdoor')">屋外</button></div></div>`;let art=root.querySelector('#appearance196');let artSection=document.createElement('section');artSection.append(art);let old=el('calendar196');if(old)old.replaceWith(root);else el('view').append(root);root.after(artSection);showLeave();loadArt()}
 function saveLeave(){let start=el('lstart').value,end=el('lend').value||start,budget=num('lbudget');if(!start||end<start||budget<0)return alert('入力確認');let a=read('balance-leave',[]);if(a.some(x=>x.start<=end&&x.end>=start))return alert('期間が重複しています');a.push({start,end,budget,type:el('ltype').value});if(write('balance-leave',a))showLeave()}function showLeave(){el('leaveList').innerHTML=read('balance-leave',[]).map((x,i)=>`<div class="row">${esc(x.start)} ～ ${esc(x.end)} ${esc(x.type)} <button onclick="removeLeave(${i})">削除</button></div>`).join('')}function removeLeave(i){let a=read('balance-leave',[]);a.splice(i,1);write('balance-leave',a);showLeave()}
@@ -104,11 +106,12 @@ function loanPeriod(a,b){
    cashPlan+=bill?.amount??planned;
    if(outstanding!==null)monthlyPrincipal+=Math.min(l.monthly,outstanding);
   }
+  const markedCarry=carryArrears25(l,a);
   if(!l.cashOnly){
    const opening=loanState(l,a),prior=opening.arrears;
    principalPlan+=Math.min(loanState(l,a).balance,prior+monthlyPrincipal);
-   cashPlan=Math.max(0,cashPlan+prior-opening.credit);
-  }
+   cashPlan=Math.max(0,cashPlan+Math.max(prior,markedCarry)-opening.credit);
+  }else cashPlan+=markedCarry;
   expected+=cashPlan;actual+=paid;cost+=Math.max(cashPlan,paid);
  }
  return {planned:principalPlan,expected,actual,cost};
@@ -121,7 +124,7 @@ let original=cfg; // budget reads cfg via read; override storage reader temporar
 let old=read;read=function(k,f){let v=old(k,f);return k==='balance-settings'?{...v,loanTotal:p.cost}:v};try{return prevBudget104(d)}finally{read=old}};
 function savings104(){return closes().reduce((a,c)=>({saving:a.saving+c.saving,emergency:a.emergency+c.emergency,repay:a.repay+c.repay,carry:a.carry+c.carry}),{saving:0,emergency:0,repay:0,carry:0});}
 function closePeriod104(){let q=budget(addDays(bounds(today(),cfg().d||15)[0],-1)),s=cfg();if(closes().some(c=>c.a===q.a))return alert('締め済み');let n=Math.max(0,q.monthRemaining),e=Math.min(Math.floor(n*(s.allocEmergency??20)/100),Math.max(0,(s.emergencyGoal||0)-savings104().emergency)),r=Math.floor(n*(s.allocRepay??50)/100),v=Math.floor(n*(s.allocSaving??30)/100)+Math.floor(n*(s.allocEmergency??20)/100)-e; if(!confirm(`${q.a} ～ ${addDays(q.b,-1)} の余剰 ${yen(n)} を確保しますか？ 未入力の支出・返済がないことを確認してください。`))return; if(write('balance-closes',[...closes(),{a:q.a,saving:v,emergency:e,repay:r,carry:n-e-r-v}]))render();}
-const prevRender104=render;render=function(){prevRender104();if(page===3)el('view').innerHTML=debtUI104();if(page===1){el('debtForm').innerHTML=`<h2>ローン返済の支払い</h2><label for="lpLoan">返済先</label><select id="lpLoan"><option value="">返済先を選ぶ</option>${loans().map(l=>`<option value="${esc(l.id)}">${esc(l.name)}</option>`).join('')}</select><p id="loanHelp23" class="notice" hidden></p><label for="lpDate">支払日</label><input id="lpDate" type="date" value="${today()}"><label for="actual">実際の支払額（円）</label><input id="actual" type="text" inputmode="numeric" placeholder="金額"><details><summary>利息・手数料・繰上返済（任意）</summary><label for="fee">利息・延滞手数料（円）</label><input id="fee" type="text" inputmode="numeric" placeholder="0"><label><input id="lpExtra" type="checkbox" style="width:auto">繰上返済</label></details><button class="primary wide" onclick="saveLoanPayment()">返済を保存</button>`;}if(page===0){let v=savings104(),q=budget(today()),p=loanPeriod(q.a,q.b);if(loans().length){let cards=el('view').querySelectorAll('section');for(let c of cards)if(c.querySelector('small')?.textContent==='固定費・返済予定')c.querySelector('strong').textContent=yen(q.fixed+p.cost);}el('view').insertAdjacentHTML('beforeend',`<section><h2>家計の貯蓄確保額</h2><div class="grid">${card('通常貯蓄',yen(v.saving))}${card('緊急予備費',yen(v.emergency))}${card('繰上返済用',yen(v.repay))}${card('繰越確保額',yen(v.carry))}</div><small>実際の送金は別途必要です。繰越額は次の給与期間の予算に反映します。</small><button class="primary wide" onclick="closePeriod104()">前給与期間を締める</button></section>`);}if(page===4){let s=cfg();el('view').insertAdjacentHTML('beforeend',`<section><h2>余剰金配分（%）</h2><label>通常貯蓄</label><input id="as" type="number" value="${s.allocSaving??30}"><label>緊急予備費</label><input id="ae" type="number" value="${s.allocEmergency??20}"><label>繰上返済</label><input id="ar" type="number" value="${s.allocRepay??50}"><small>残りは繰越確保額。緊急予備費の目標超過分は通常貯蓄へ。</small><button class="primary wide" onclick="saveAlloc104()">配分保存</button></section>`);if(loans().length){el('loanTotal').disabled=true;el('loanTotal').previousElementSibling.textContent='ローン返済予定（DEBT連動中）';}}};
+const prevRender104=render;render=function(){prevRender104();if(page===3)el('view').innerHTML=debtUI104();if(page===1){el('debtForm').innerHTML=`<h2>ローン返済の支払い</h2><label for="lpLoan">返済先</label><select id="lpLoan"><option value="">返済先を選ぶ</option>${loans().map(l=>`<option value="${esc(l.id)}">${esc(l.name)}</option>`).join('')}</select><p id="loanHelp23" class="notice" hidden></p><label for="lpDate">支払日</label><input id="lpDate" type="date" value="${today()}"><div id="loanTarget25" hidden><label for="loanMonth25">滞納分に充てる月</label><select id="loanMonth25"></select></div><label for="actual">実際の支払額（円）</label><input id="actual" type="text" inputmode="numeric" placeholder="金額"><details><summary>利息・手数料・繰上返済（任意）</summary><label for="fee">利息・延滞手数料（円）</label><input id="fee" type="text" inputmode="numeric" placeholder="0"><label><input id="lpExtra" type="checkbox" style="width:auto">繰上返済</label></details><button class="primary wide" onclick="saveLoanPayment()">返済を保存</button>`;}if(page===0){let v=savings104(),q=budget(today()),p=loanPeriod(q.a,q.b);if(loans().length){let cards=el('view').querySelectorAll('section');for(let c of cards)if(c.querySelector('small')?.textContent==='固定費・返済予定')c.querySelector('strong').textContent=yen(q.fixed+p.cost);}el('view').insertAdjacentHTML('beforeend',`<section><h2>家計の貯蓄確保額</h2><div class="grid">${card('通常貯蓄',yen(v.saving))}${card('緊急予備費',yen(v.emergency))}${card('繰上返済用',yen(v.repay))}${card('繰越確保額',yen(v.carry))}</div><small>実際の送金は別途必要です。繰越額は次の給与期間の予算に反映します。</small><button class="primary wide" onclick="closePeriod104()">前給与期間を締める</button></section>`);}if(page===4){let s=cfg();el('view').insertAdjacentHTML('beforeend',`<section><h2>余剰金配分（%）</h2><label>通常貯蓄</label><input id="as" type="number" value="${s.allocSaving??30}"><label>緊急予備費</label><input id="ae" type="number" value="${s.allocEmergency??20}"><label>繰上返済</label><input id="ar" type="number" value="${s.allocRepay??50}"><small>残りは繰越確保額。緊急予備費の目標超過分は通常貯蓄へ。</small><button class="primary wide" onclick="saveAlloc104()">配分保存</button></section>`);if(loans().length){el('loanTotal').disabled=true;el('loanTotal').previousElementSibling.textContent='ローン返済予定（DEBT連動中）';}}};
 function saveAlloc104(){let a=num('as'),e=num('ae'),r=num('ar');if(![a,e,r].every(x=>Number.isFinite(x)&&x>=0)||a+e+r>100)return alert('合計100%以下にしてください');if(write('balance-settings',{...cfg(),allocSaving:a,allocEmergency:e,allocRepay:r}))alert('保存しました');}
 
 
@@ -166,11 +169,11 @@ const openPayment107base=openPayment;openPayment=function(k){openPayment107base(
 
 
 // v1.1.0: local backup and safe manual transfer
-const backupKeys110=['balance-debt-monthly','balance-debt-statements','balance-art','balance-bills','balance-closes','balance-expenses','balance-fixed','balance-guide-seen107','balance-guide107','balance-leave','balance-loan-payments','balance-loans','balance-races','balance-saving-transfers','balance-settings','balance-theme'];
+const backupKeys110=['balance-debt-arrears','balance-debt-monthly','balance-debt-statements','balance-art','balance-bills','balance-closes','balance-expenses','balance-fixed','balance-guide-seen107','balance-guide107','balance-leave','balance-loan-payments','balance-loans','balance-races','balance-saving-transfers','balance-settings','balance-theme'];
 const objectKeys110=new Set(['balance-art','balance-guide107','balance-settings']);
 function snapshot110(){return Object.fromEntries(backupKeys110.map(k=>[k,localStorage.getItem('test192-'+k)]));}
-function validate110(x){if(!x||x.app!=='BALANCE'||x.schema!==1||!x.data||typeof x.data!=='object')throw Error('BALANCEのバックアップではありません');x={...x,data:{'balance-debt-monthly':null,'balance-debt-statements':null,...x.data}};for(const k of backupKeys110){if(!Object.prototype.hasOwnProperty.call(x.data,k))throw Error('データ項目が不足しています');const v=x.data[k];if(v===null)continue;if(typeof v!=='string')throw Error('形式が不正です');if(k==='balance-theme'){if(!['dark','light','outdoor'].includes(v))throw Error('テーマが不正です');continue;}const a=JSON.parse(v);if(k==='balance-debt-monthly')validateMonthly22(a);if(k==='balance-debt-statements'){if(!Array.isArray(a))throw Error('負債明細形式が不正です');const checked=a.map(normalizeStatement21);if(new Set(checked.map(x=>x.id)).size!==checked.length)throw Error('重複した負債明細があります');}if(objectKeys110.has(k)?(!a||typeof a!=='object'||Array.isArray(a)):!Array.isArray(a))throw Error('データ形式が不正です: '+k);if(Array.isArray(a)&&k!=='balance-guide-seen107'&&a.some(z=>!z||typeof z!=='object'||Array.isArray(z)))throw Error('明細形式が不正です');}return x.data;}
-function export110(){try{const data=snapshot110();const blob=new Blob([JSON.stringify({app:'BALANCE',schema:1,version:'2.4.0',created:new Date().toISOString(),data},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='BALANCE-backup-'+today()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);}catch(e){alert('バックアップに失敗しました');}}
+function validate110(x){if(!x||x.app!=='BALANCE'||x.schema!==1||!x.data||typeof x.data!=='object')throw Error('BALANCEのバックアップではありません');x={...x,data:{'balance-debt-arrears':null,'balance-debt-monthly':null,'balance-debt-statements':null,...x.data}};for(const k of backupKeys110){if(!Object.prototype.hasOwnProperty.call(x.data,k))throw Error('データ項目が不足しています');const v=x.data[k];if(v===null)continue;if(typeof v!=='string')throw Error('形式が不正です');if(k==='balance-theme'){if(!['dark','light','outdoor'].includes(v))throw Error('テーマが不正です');continue;}const a=JSON.parse(v);if(k==='balance-debt-monthly')validateMonthly22(a);if(k==='balance-debt-arrears')validateArrears25(a);if(k==='balance-debt-statements'){if(!Array.isArray(a))throw Error('負債明細形式が不正です');const checked=a.map(normalizeStatement21);if(new Set(checked.map(x=>x.id)).size!==checked.length)throw Error('重複した負債明細があります');}if(objectKeys110.has(k)?(!a||typeof a!=='object'||Array.isArray(a)):!Array.isArray(a))throw Error('データ形式が不正です: '+k);if(Array.isArray(a)&&k!=='balance-guide-seen107'&&a.some(z=>!z||typeof z!=='object'||Array.isArray(z)))throw Error('明細形式が不正です');}return x.data;}
+function export110(){try{const data=snapshot110();const blob=new Blob([JSON.stringify({app:'BALANCE',schema:1,version:'2.5.0',created:new Date().toISOString(),data},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='BALANCE-backup-'+today()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);}catch(e){alert('バックアップに失敗しました');}}
 function replace110(data){const old=snapshot110();try{for(const k of backupKeys110)localStorage.removeItem('test192-'+k);for(const k of backupKeys110)if(data[k]!==null)localStorage.setItem('test192-'+k,data[k]);}catch(e){for(const k of backupKeys110)localStorage.removeItem('test192-'+k);for(const k of backupKeys110)if(old[k]!==null)localStorage.setItem('test192-'+k,old[k]);throw e;}}
 async function import110(file){if(!file)return;try{if(file.size>30*1024*1024)throw Error('ファイルが大きすぎます');const x=JSON.parse(await file.text()),data=validate110(x);if(!confirm('現在のBALANCEデータをすべて置き換えます。先に現在のバックアップを保存しましたか？'))return;replace110(data);alert('復元しました');location.reload();}catch(e){alert('復元できませんでした：'+e.message);}}
 function due110(bills,date){return bills.filter(b=>!b.paid&&b.due).map(b=>({...b,days:Math.round((Date.parse(b.due)-Date.parse(date))/86400000)})).filter(b=>b.days<=7).sort((a,b)=>a.days-b.days);}
@@ -337,7 +340,7 @@ function totals22(rows){
 }
 const oldLoanDelete22=loanDelete192;
 loanDelete192=function(id){
- if(bills22().some(x=>x.routine===id))return alert('PAYMENTにこの予定の請求記録があるため、削除できません。');
+ if(bills22().some(x=>x.routine===id)||arrears25().some(x=>x.routine===id))return alert('この予定に請求記録または滞納マークがあるため、削除できません。');
  oldLoanDelete22(id);
 };
 loanChange192=function(id){
@@ -405,7 +408,9 @@ function paymentBillsUI22(){
    const words=node22(line,'div','');
    node22(words,'strong',r.l.name);
    node22(words,'div','予定 '+yen(r.planned)+'（'+r.due+'） ／ 請求 '+(r.saved?yen(r.saved.amount):'未入力')+' ／ 差額 '+(r.saved?diff22(r.delta):'—'));
-   btn22(line,r.saved?'請求額を修正':'請求額を入力',()=>open(r));
+   const actions=node22(line,'div','','monthActions25');
+   btn22(actions,r.saved?'請求額を修正':'請求額を入力',()=>open(r));
+   addArrearsControl25(words,actions,r,mi.value,()=>{show();refreshPriority25();});
   }
  };
  function open(r){
@@ -456,7 +461,7 @@ render=function(){
   for(const b of view.querySelectorAll('.debtBillLink22'))b.onclick=()=>{
    const id=b.dataset.loan;selectedMonth22=today().slice(0,7);go(1);el('billCompareDetails23').open=true;el('billCompare22').openRoutine22(id);
   };
-  for(const b of view.querySelectorAll('.debtPaidLink22'))b.onclick=()=>{go(1);openPayment('debt');el('lpLoan').value=b.dataset.loan;};
+  for(const b of view.querySelectorAll('.debtPaidLink22'))b.onclick=()=>{go(1);openPayment('debt');el('lpLoan').value=b.dataset.loan;setupLoanMonth25();};
   el('lCancel22').onclick=()=>{loanEdit192=null;render();};
  }
 };
@@ -498,26 +503,27 @@ openPayment=function(k,cat){
  hidePayForms23();feedback23('');payKind23=kind;
  if(isLoan&&k==='bill')el('billForm').hidden=false;
  oldOpenPayment23(kind);
- if(isLoan&&k==='debt')loanHelp23();
+ if(isLoan&&k==='debt'){loanHelp23();setupLoanMonth25();}
  if(!isLoan){el('ecat').value=q;el('expenseTitle23').textContent=(k==='receipt'?'レシート撮影':'日常の支払い')+' ／ '+(q==='交通費'?'交通':q);}
 };
 function paidHistory23(){
- const root=el('directLoanHistory23');root.replaceChildren();const a=payments().slice().sort((x,y)=>y.date.localeCompare(x.date));
+ const root=el('directLoanHistory23');root.replaceChildren();const a=payments().filter(x=>x.date?.slice(0,7)===paymentMonth25()).sort((x,y)=>y.date.localeCompare(x.date));
  if(a.length)node22(root,'h3','ローン返済の支払い');
  for(const p of a){
   const row=node22(root,'div','','debtBillRow22'),l=loans().find(x=>x.id===p.loan);
-  node22(row,'span',p.date+' ／ '+(l?.name||'返済先不明')+' ／ '+yen(p.amount));
+  node22(row,'span',p.date+' ／ '+(l?.name||'返済先不明')+' ／ '+yen(p.amount)+(p.forMonth?'（'+p.forMonth+'分）':''));
  }
 }
 saveLoanPayment=function(){
  const loan=el('lpLoan').value,l=loans().find(x=>x.id===loan),date=el('lpDate').value;
  const simple=id=>{const s=el(id).value.normalize('NFKC').trim();return /^\d[\d,]*$/.test(s)?Number(s.replace(/,/g,'')):s===''?0:NaN;};
- const amount=simple('actual'),fee=simple('fee'),extra=el('lpExtra').checked;
+ const amount=simple('actual'),fee=simple('fee'),extra=el('lpExtra').checked,forMonth=el('loanMonth25').value||'';
  if(!l||!date21(date)||date<l.start||date>today()||!money22(amount,1)||!money22(fee)||fee>amount||(!l.cashOnly&&amount-fee>loanState(l,addDays(date,1)).balance)){
   feedback23('返済先・支払日・金額を確認してください。');return;
  }
- if(write('balance-loan-payments',[...payments(),{id:crypto.randomUUID(),loan,date,amount,fee,extra}])){
-  render();feedback23('ローン返済の支払いを保存しました。');
+ if(forMonth&&(!arrears25().some(x=>x.routine===loan&&x.month===forMonth)||forMonth>date.slice(0,7)||amount>remainingArrears25(arrears25().find(x=>x.routine===loan&&x.month===forMonth),addDays(today(),1))||extra)){feedback23('滞納月と残額を確認してください。残額を超える分や繰上返済は分けて登録してください。');return;}
+ if(write('balance-loan-payments',[...payments(),{id:crypto.randomUUID(),loan,date,amount,fee,extra,...(forMonth?{forMonth}:{})}])){
+  selectedPaymentMonth25=date.slice(0,7);render();el('paymentHistory23').open=true;feedback23('ローン返済の支払いを保存しました。');
  }
 };
 const render23Base=render;
@@ -537,7 +543,7 @@ render=function(){
   if(!c){payKind23='';hidePayForms23();feedback23('');return;}
   openPayment(payMode23==='photo'?(c==='loan'?'bill':'receipt'):(c==='loan'?'debt':'expense'),c);
  };
- el('lpLoan').onchange=loanHelp23;
+ el('lpLoan').onchange=()=>{loanHelp23();setupLoanMonth25();};el('lpDate').onchange=()=>setupLoanMonth25(el('loanMonth25').value);
  paidHistory23();
 };
 
@@ -606,6 +612,125 @@ render=function(){
  render24Base();
  if(page===2)racingYearUI24();
  if(page===0&&period===3){const top=el('view').querySelector('.tabs');if(top)top.after(annualCashUI24(today().slice(0,4)));}
+};
+
+
+/* BALANCE 2.5: monthly PAYMENT statements and explicit arrears follow-up. */
+const arrearsKey25='balance-debt-arrears';
+const arrears25=()=>read(arrearsKey25,[]);
+let selectedPaymentMonth25='';
+const paymentMonth25=()=>month22(selectedPaymentMonth25)?selectedPaymentMonth25:today().slice(0,7);
+function shiftMonth25(m,delta){
+ const [year,month]=m.split('-').map(Number);
+ return payday(year,month-1+delta,1).slice(0,7);
+}
+function validateArrears25(rows){
+ if(!Array.isArray(rows))throw Error('滞納マークの形式が不正です');
+ const seen=new Set();
+ for(const x of rows){
+  if(!x||typeof x.routine!=='string'||!x.routine||x.routine.length>100||!month22(x.month)||!money22(x.target,1)||!date21(x.due))
+   throw Error('滞納マークの形式が不正です');
+  const k=JSON.stringify([x.routine,x.month]);if(seen.has(k))throw Error('滞納マークが重複しています');seen.add(k);
+ }
+ return rows;
+}
+function creditedArrears25(x,end){
+ if(!x)return 0;
+ return sum(payments().filter(p=>p.loan===x.routine&&!p.extra&&p.date<end&&(p.forMonth||p.date.slice(0,7))===x.month),p=>p.amount);
+}
+function remainingArrears25(x,end=addDays(today(),1)){
+ if(!x)return 0;
+ const target=bills22().find(b=>b.routine===x.routine&&b.month===x.month)?.amount??x.target;
+ return Math.max(0,target-creditedArrears25(x,end));
+}
+function carryArrears25(l,start){
+ return sum(arrears25().filter(x=>x.routine===l.id&&x.due<start),x=>remainingArrears25(x,start));
+}
+function arrearsPriority25(month,end=addDays(today(),1)){
+ return arrears25().filter(x=>x.month<month&&remainingArrears25(x,end)>0).sort((a,b)=>a.month.localeCompare(b.month)||a.due.localeCompare(b.due));
+}
+function addArrearsControl25(words,actions,r,month,refresh){
+ const mark=arrears25().find(x=>x.routine===r.l.id&&x.month===month);
+ if(mark){
+  const left=remainingArrears25(mark);
+  node22(words,'small',left?'滞納マーク ／ 未解消 '+yen(left):'滞納解消','arrearsBadge25');
+  btn22(actions,'滞納マークを外す',()=>{
+   if(!confirm('滞納マークだけを外します。支払明細は残します。'))return;
+   if(write(arrearsKey25,arrears25().filter(x=>!(x.routine===r.l.id&&x.month===month))))refresh();
+  });
+  return;
+ }
+ const target=r.saved?.amount??r.planned,due=r.due;
+ if(!due||due>today()||target<1||creditedArrears25({routine:r.l.id,month},addDays(today(),1))>=target)return;
+ btn22(actions,'滞納マークを付ける',()=>{
+  const data=[...arrears25(),{routine:r.l.id,month,target,due}];
+  try{validateArrears25(data);}catch(err){alert(err.message);return;}
+  if(write(arrearsKey25,data))refresh();
+ });
+}
+function setupLoanMonth25(preferred=''){
+ const box=el('loanTarget25'),sel=el('loanMonth25'),loan=el('lpLoan')?.value,date=el('lpDate')?.value||today();
+ if(!box||!sel)return;
+ sel.replaceChildren();option22(sel,'','支払日と同じ月');
+ const choices=arrears25().filter(x=>x.routine===loan&&x.month<=date.slice(0,7)&&remainingArrears25(x)>0).sort((a,b)=>a.month.localeCompare(b.month));
+ for(const m of choices)option22(sel,m.month,m.month+'分 ／ 未解消 '+yen(remainingArrears25(m)));
+ box.hidden=!choices.length;
+ if(choices.some(x=>x.month===preferred))sel.value=preferred;
+}
+function takeArrearsPayment25(mark){
+ if(page!==1)go(1);
+ openPayment('debt','loan');el('lpLoan').value=mark.routine;loanHelp23();setupLoanMonth25(mark.month);
+ el('actual').value=remainingArrears25(mark);el('debtForm').scrollIntoView({block:'start'});
+}
+function refreshPriority25(){
+ const root=el('arrearsPriority25');if(!root)return;
+ const month=today().slice(0,7),rows=arrearsPriority25(month);root.replaceChildren();root.hidden=!rows.length;
+ if(!rows.length)return;
+ node22(root,'h2','優先：前月以前の滞納');
+ for(const m of rows){
+  const l=loans().find(x=>x.id===m.routine);if(!l)continue;
+  const r=node22(root,'div','','debtBillRow22');
+  node22(r,'span',m.month+'分 ／ '+l.name+' ／ 未解消 '+yen(remainingArrears25(m)));
+  btn22(r,'この滞納分を支払登録',()=>takeArrearsPayment25(m));
+ }
+}
+function refreshMonthSummary25(){
+ const sumEl=el('paymentMonthSummary25'),billEl=el('paidBillHistory25');if(!sumEl||!billEl)return;
+ const m=paymentMonth25(),inMonth=d=>d?.slice(0,7)===m;
+ const spend=expenses().filter(x=>inMonth(x.date)),repay=payments().filter(x=>inMonth(x.date));
+ const paid=read('balance-bills',[]).filter(x=>x.paid&&!x.loanInvoice&&inMonth(x.paidDate)).sort((x,y)=>y.paidDate.localeCompare(x.paidDate));
+ const daily=sum(spend,x=>x.amount),loan=sum(repay,x=>x.amount),slips=sum(paid,x=>x.amount);
+ sumEl.replaceChildren();billEl.replaceChildren();
+ const meta=node22(sumEl,'div','','debtStats22');
+ for(const [name,amt] of [['日常の支払い',daily],['ローン返済',loan],['払込・その他',slips]]){
+  const box=node22(meta,'div','');node22(box,'small',name);node22(box,'strong',yen(amt));
+ }
+ node22(sumEl,'p',m+'の合計 '+yen(daily+loan+slips)+' ／ '+(spend.length+repay.length+paid.length)+'件','notice');
+ if(paid.length){node22(billEl,'h3','払込・その他');for(const x of paid)node22(billEl,'p',x.paidDate+' ／ '+x.issuer+' ／ '+yen(x.amount));}
+}
+function paintMonth25(m){
+ if(!month22(m))return;
+ selectedPaymentMonth25=m;el('payMonth25').value=m;
+ showExpenses();paidHistory23();refreshMonthSummary25();
+ const compare=el('billMonth22');if(compare&&compare.value!==m){compare.value=m;compare.dispatchEvent(new Event('change'));}
+}
+const renderBase25=render;
+render=function(){
+ renderBase25();
+ if(page===1){
+  const root=section22('');root.id='arrearsPriority25';
+  el('payPick23').before(root);refreshPriority25();
+  const m=el('payMonth25');m.value=paymentMonth25();
+  m.onchange=()=>paintMonth25(m.value);el('payPrev25').onclick=()=>paintMonth25(shiftMonth25(paymentMonth25(),-1));el('payNext25').onclick=()=>paintMonth25(shiftMonth25(paymentMonth25(),1));
+  el('billMonth22').addEventListener('change',()=>{const v=el('billMonth22').value;if(month22(v)&&v!==paymentMonth25())paintMonth25(v);});
+  paintMonth25(paymentMonth25());
+ }
+ if(page===3){
+  const marks=arrearsPriority25(today().slice(0,7));if(!marks.length)return;
+  const block=section22('前月以前の滞納：'+marks.length+'件');
+  node22(block,'p','未解消 '+yen(sum(marks,x=>remainingArrears25(x))));
+  btn22(block,'PAYMENTの優先一覧へ',()=>{go(1);el('arrearsPriority25').scrollIntoView({block:'start'});});el('view').querySelector('h2').after(block);
+ }
 };
 
 try{theme(localStorage.getItem('test192-balance-theme')||'dark')}catch{}render();
