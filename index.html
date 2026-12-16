@@ -30,6 +30,7 @@
 @media(max-width:480px){.balance-brand261{gap:5px}.balance-brand261 img{width:48px}.balance-brand261 span{letter-spacing:.12em}}
 
 #siblingKeibaNav{text-align:right;margin:-8px 0 12px}#siblingKeibaLink{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border:1px solid #70839b75;border-radius:10px;color:var(--fg);text-decoration:none;font-weight:700}
+body>main{width:min(calc(100% - 32px),940px);max-width:940px;margin-inline:auto;padding-inline:0}@media(max-width:480px){body>main{width:auto;max-width:940px;padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}}
 </style><main><header><h1 class="balance-brand261"><img src="./balance-tiger-v2.svg" alt="" width="66" height="54"><span>収支ノート</span></h1><button onclick="cycleTheme()" id="mode">DARK</button><button class="guide-toggle" type="button" aria-label="操作ガイド" onclick="toggleGuide107()">？</button><small>Ver.2.6.1</small></header><div id="siblingKeibaNav" hidden><a id="siblingKeibaLink" referrerpolicy="no-referrer">競馬ノート</a></div><div id="view"></div></main><nav id="nav"></nav><script>
 (function () {
   // Private sibling address is paired locally from the anchor; no network calls or financial data.
@@ -44,6 +45,7 @@
   };
   const src=new URLSearchParams(location.hash.slice(1));
   let origin=validOrigin(src.get('from-keiba'));
+  if(origin)document.documentElement.dataset.shushiOpenRacing='yes';
   if(src.has('from-keiba'))try{history.replaceState(history.state,'',location.pathname+location.search);}catch{}
   try{
     if(origin)localStorage.setItem(key,origin);
@@ -987,5 +989,7 @@ render=function(){
  matchOptions26();
 };
 
-try{theme(localStorage.getItem('test192-balance-theme')||'dark')}catch{}render();
+try{theme(localStorage.getItem('test192-balance-theme')||'dark')}catch{}
+if(document.documentElement.dataset.shushiOpenRacing==='yes')page=2;
+render();
 </script></html>
