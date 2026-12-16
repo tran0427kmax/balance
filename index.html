@@ -91,7 +91,29 @@ body.light #view #expenseForm #edate{max-width:12rem}
  body.light #view .money197{width:min(100%,16rem)}
 }
 
-</style><main><header><h1 class="balance-brand261"><img src="./balance-tiger-v2.svg" alt="" width="66" height="54"><span>収支ノート</span></h1><span hidden id="mode" aria-hidden="true"></span><button class="guide-toggle" type="button" aria-label="操作ガイド" onclick="toggleGuide107()">？</button><small>Ver.2.6.2</small><div id="siblingKeibaNav" hidden><a id="siblingKeibaLink" referrerpolicy="no-referrer">競馬ノート</a></div></header><div id="view"></div></main><nav id="nav"></nav><script>
+
+body.light>main>header{height:57px}
+body.light>main>header .guide-toggle{height:34px;min-height:34px;padding:0;border-radius:8px}
+body.light>main>header #siblingKeibaLink.same-notebook-switch{padding:0}
+#financeNavPlacement{width:min(100%,220px);margin:0}
+html[data-shushi-nav="top"] body.light #nav{position:sticky;top:0;bottom:auto;left:auto;right:auto;z-index:12;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:-4px 0 10px;padding:6px;border:1px solid #365343;border-radius:12px;background:#1b3829}
+html[data-shushi-nav="top"] body.light #nav button{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;max-width:none;min-width:0;min-height:42px;padding:4px 3px;border:1px solid #6c8575;background:#274637;color:white!important;border-radius:9px;font-weight:750}
+html[data-shushi-nav="top"] body.light #nav button.active{background:#f6cf68;border-color:#f6cf68;color:#14291d!important;box-shadow:inset 0 -3px #b88720}
+html[data-shushi-nav="top"] body.light #nav svg{width:19px;height:19px;margin:0;flex:none}
+html[data-shushi-nav="top"] body>main{padding-bottom:34px}
+@media(max-width:760px){
+ html[data-shushi-nav="top"] body.light #nav button{flex-direction:column;gap:2px;font-size:clamp(8px,2.5vw,12px);min-height:44px}
+}
+@media(max-width:640px){
+ body.light>main>header{height:58px}
+ body.light>main>header .guide-toggle{height:44px;min-height:44px}
+}
+
+.same-notebook-switch{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;width:88px;height:36px;min-height:36px;padding:0;border:1px solid #d2b36b95;border-radius:10px;background:transparent;color:#fff0c5;text-decoration:none;white-space:nowrap;font-size:14px;font-weight:700}
+.same-notebook-switch:hover{background:#ffffff1d;color:#fff0c5}
+@media(max-width:640px){.same-notebook-switch{height:44px;min-height:44px}}
+
+</style><main><header><h1 class="balance-brand261"><img src="./balance-tiger-v2.svg" alt="" width="66" height="54"><span>収支ノート</span></h1><span hidden id="mode" aria-hidden="true"></span><button class="guide-toggle" type="button" aria-label="操作ガイド" onclick="toggleGuide107()">？</button><small>Ver.2.6.3</small><div id="siblingKeibaNav" hidden><a id="siblingKeibaLink" class="same-notebook-switch" referrerpolicy="no-referrer">競馬ノート</a></div></header><nav id="nav" aria-label="収支ノートの画面切り替え"></nav><div id="view"></div></main><script>
 (function () {
   // Private sibling address is paired locally from the anchor; no network calls or financial data.
   const key='shushi-note-sibling-keiba-v1';
@@ -1049,6 +1071,32 @@ render=function(){
  matchOptions26();
 };
 
+// Screen-tab placement is a display preference only, independent of household records.
+const shushiNavKey='shushi-note-tab-placement-v1';
+const shushiNavScreen=matchMedia('(min-width:760px)');
+let shushiNavPreference='auto';
+try{const saved=localStorage.getItem(shushiNavKey);if(['top','bottom'].includes(saved))shushiNavPreference=saved;}catch{}
+function applyShushiNavPlacement(){
+ document.documentElement.dataset.shushiNav=shushiNavPreference==='auto'?(shushiNavScreen.matches?'top':'bottom'):shushiNavPreference;
+}
+applyShushiNavPlacement();
+shushiNavScreen.addEventListener('change',applyShushiNavPlacement);
+const beforeShushiNavPlacementRender=render;
+render=function(){
+ beforeShushiNavPlacementRender();
+ if(page!==4)return;
+ const ui=document.createElement('section');
+ ui.innerHTML='<h2>表示設定</h2><label for="financeNavPlacement">タブの位置</label><select id="financeNavPlacement"><option value="auto">自動（PCは上・スマホは下）</option><option value="top">上</option><option value="bottom">下</option></select>';
+ const title=el('view').querySelector('h2');
+ if(title)title.after(ui);else el('view').prepend(ui);
+ const control=ui.querySelector('select');
+ control.value=shushiNavPreference;
+ control.addEventListener('change',()=>{
+  shushiNavPreference=control.value;
+  applyShushiNavPlacement();
+  try{if(shushiNavPreference==='auto')localStorage.removeItem(shushiNavKey);else localStorage.setItem(shushiNavKey,shushiNavPreference);}catch{}
+ });
+};
 document.body.classList.add('light');
 if(document.documentElement.dataset.shushiOpenRacing==='yes')page=2;
 render();
