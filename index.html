@@ -113,7 +113,51 @@ html[data-shushi-nav="top"] body>main{padding-bottom:34px}
 .same-notebook-switch:hover{background:#ffffff1d;color:#fff0c5}
 @media(max-width:640px){.same-notebook-switch{height:44px;min-height:44px}}
 
-</style><main><header><h1 class="balance-brand261"><img src="./balance-tiger-v2.svg" alt="" width="66" height="54"><span>収支ノート</span></h1><span hidden id="mode" aria-hidden="true"></span><button class="guide-toggle" type="button" aria-label="操作ガイド" onclick="toggleGuide107()">？</button><small>Ver.2.6.3</small><div id="siblingKeibaNav" hidden><a id="siblingKeibaLink" class="same-notebook-switch" referrerpolicy="no-referrer">競馬ノート</a></div></header><nav id="nav" aria-label="収支ノートの画面切り替え"></nav><div id="view"></div></main><script>
+/* Compact settings: density comes from columns, not smaller typography. */
+body.light #nav{z-index:12}
+body.light #view.settings-compact{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
+body.light #view.settings-compact>h2{margin:1px 0 0}
+body.light #view.settings-compact>section{margin:0}
+body.light #view.settings-compact .settings-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;align-items:end}
+body.light #view.settings-compact .settings-field{display:flex;flex-direction:column;justify-content:flex-end;min-width:0}
+body.light #view.settings-compact .settings-field>label{margin:0 0 4px;line-height:1.35}
+body.light #view.settings-compact .settings-field>input:not([type=hidden]),body.light #view.settings-compact .settings-field>select{width:100%;min-width:0;margin:0}
+body.light #view.settings-compact .settings-field>.money197{margin:0;width:100%}
+body.light #view.settings-compact .settings-full{grid-column:1/-1}
+body.light #view.settings-compact .settings-fields>.settings-action{margin:0;justify-self:stretch;width:100%;white-space:normal}
+body.light #view.settings-compact .settings-fields>.settings-action:not(.wide){width:auto;justify-self:start}
+body.light #view.settings-compact #bonusSettings24{margin:0;padding:8px 10px;background:#fbfaf6}
+body.light #view.settings-compact #bonusSettings24[open]{grid-column:1/-1}
+body.light #view.settings-compact #bonusSettings24 .notice{margin:6px 0 0}
+body.light #view.settings-compact .settings-nav-panel{display:flex;flex-wrap:wrap;gap:5px 14px;align-items:center}
+body.light #view.settings-compact .settings-nav-panel h2,body.light #view.settings-compact .settings-nav-panel label{margin:0}
+body.light #view.settings-compact #financeNavPlacement{margin:0;min-width:0}
+body.light #view.settings-compact #offDays121{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;margin:1px 0 0;max-width:570px}
+body.light #view.settings-compact #offDays121>div{display:contents}
+body.light #view.settings-compact #offDays121 label{position:relative;display:grid;place-items:center;min-width:0;min-height:34px;margin:0;padding:4px 1px;border:1px solid #bac9bd;border-radius:8px;background:#fbfaf6;color:#345247;font-size:13px;font-weight:700;cursor:pointer}
+body.light #view.settings-compact #offDays121 label:has(input:checked){background:#21563d;border-color:#21563d;color:#fff}
+body.light #view.settings-compact #offDays121 label:has(input:focus-visible){outline:2px solid #92640d;outline-offset:2px}
+body.light #view.settings-compact #offDays121 label>input[type=checkbox]{position:absolute;inset:0;width:100%!important;height:100%!important;margin:0;opacity:0;cursor:pointer}
+body.light #view.settings-compact #offDays121 label:has(#jp){border-style:dashed}
+body.light #view.settings-compact #offDays121 label:has(#jp:checked){border-style:solid}
+body.light #view.settings-compact .settings-card-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;align-items:start}
+body.light #view.settings-compact .settings-card-pair>section{margin:0}
+body.light #view.settings-compact .settings-percent .settings-fields{grid-template-columns:repeat(3,minmax(0,1fr))}
+body.light #view.settings-compact .settings-percent small{margin:0}
+@media(min-width:800px){
+ body.light #view.settings-compact .settings-budget>.settings-fields{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:18px}
+ body.light #view.settings-compact .settings-budget .settings-race-priority{grid-column:span 2}
+}
+@media(max-width:760px){
+ body.light #view.settings-compact .settings-card-pair{grid-template-columns:minmax(0,1fr)}
+ body.light #view.settings-compact .settings-fields{gap:9px 8px}
+ body.light #view.settings-compact .settings-field>.money197{gap:3px}
+ body.light #view.settings-compact .settings-field>.money197 input{padding-inline:4px}
+ body.light #view.settings-compact #offDays121{grid-template-columns:repeat(5,minmax(0,1fr))}
+ body.light #view.settings-compact #offDays121 label{min-height:44px}
+}
+@media(max-width:350px){body.light #view.settings-compact .settings-field:has(.money197){grid-column:1/-1}}
+</style><main><header><h1 class="balance-brand261"><img src="./balance-tiger-v2.svg" alt="" width="66" height="54"><span>収支ノート</span></h1><span hidden id="mode" aria-hidden="true"></span><button class="guide-toggle" type="button" aria-label="操作ガイド" onclick="toggleGuide107()">？</button><small>Ver.2.6.4</small><div id="siblingKeibaNav" hidden><a id="siblingKeibaLink" class="same-notebook-switch" referrerpolicy="no-referrer">競馬ノート</a></div></header><nav id="nav" aria-label="収支ノートの画面切り替え"></nav><div id="view"></div></main><script>
 (function () {
   // Private sibling address is paired locally from the anchor; no network calls or financial data.
   const key='shushi-note-sibling-keiba-v1';
@@ -1097,6 +1141,70 @@ render=function(){
   try{if(shushiNavPreference==='auto')localStorage.removeItem(shushiNavKey);else localStorage.setItem(shushiNavKey,shushiNavPreference);}catch{}
  });
 };
+// Reuse the live form controls (including money segments and listeners) without changing storage.
+function compactShushiSettings(){
+ const view=el('view'); view.classList.toggle('settings-compact',page===4);
+ if(page!==4)return;
+ function group(card,ids){
+  const grid=document.createElement('div');grid.className='settings-fields';
+  const nodes=new Map();
+  for(const id of ids){
+   const input=el(id);
+   if(!input || input.parentElement!==card)continue;
+   const label=input.previousElementSibling;
+   if(!label?.matches('label'))continue;
+   const money=input.nextElementSibling?.matches('.money197')?input.nextElementSibling:null;
+   const field=document.createElement('div');field.className='settings-field';
+   if(!label.htmlFor && !label.querySelector('.field-help'))label.htmlFor=input.id;
+   field.append(label,input);if(money)field.append(money);
+   nodes.set(id,field);
+  }
+  card.append(grid);
+  return {grid,nodes};
+ }
+ const panel=el('financeNavPlacement')?.closest('section');panel?.classList.add('settings-nav-panel');
+ const budget=el('salaryDay')?.closest('section');
+ if(budget){
+  budget.classList.add('settings-budget');
+  const bonus=el('bonusSettings24'), save=budget.querySelector('button.wide');
+  const {grid,nodes}=group(budget,['salaryDay','salary','weekday','minimum','reserve','loanTotal','emergencyGoal','savingGoal','offDays121','priority']);
+  if(bonus){
+   const fields=group(bonus,['bonus6','bonus12']);
+   fields.grid.append(...fields.nodes.values());
+   const note=bonus.querySelector('.notice');if(note)bonus.append(note);
+  }
+  for(const id of ['salaryDay','salary','weekday','minimum','reserve','loanTotal','emergencyGoal','savingGoal','offDays121','priority']){
+   const field=nodes.get(id);if(!field)continue;
+   if(id==='loanTotal'){const label=field.querySelector('label');if(label?.firstChild?.nodeType===3)label.firstChild.nodeValue='月間ローン返済予定';}
+   if(id==='offDays121')field.classList.add('settings-full');
+   if(id==='priority')field.classList.add('settings-race-priority');
+   grid.append(field);if(id==='salary'&&bonus)grid.append(bonus);
+  }
+  if(save){save.classList.add('settings-action');grid.append(save);}
+ }
+ function smallCard(id,ids,tailIds,cls){
+  const card=el(id)?.closest('section');if(!card)return null;
+  if(cls)card.classList.add(cls);
+  const btn=Array.from(card.children).find(n=>n.matches('button'));
+  const small=Array.from(card.children).find(n=>n.matches('small'));
+  const {grid,nodes}=group(card,ids);
+  grid.append(...nodes.values());
+  if(small){small.classList.add('settings-full');grid.append(small);}
+  if(btn){btn.classList.add('settings-action','settings-full');grid.append(btn);}
+  for(const tail of tailIds){const n=el(tail);if(n)card.append(n);}
+  return card;
+ }
+ const calendar=smallCard('lstart',['ltype','lbudget','lstart','lend'],['leaveList']);
+ const fixed=smallCard('fixedName',['fixedName','fixedDay','fixedStart','fixedAmount'],['fixedList']);
+ smallCard('as',['as','ae','ar'],[],'settings-percent');
+ if(calendar&&fixed){
+  const pair=document.createElement('div');pair.className='settings-card-pair';
+  calendar.before(pair);pair.append(calendar,fixed);
+ }
+}
+const beforeCompactShushiSettings=render;
+render=function(){beforeCompactShushiSettings();compactShushiSettings();};
+
 document.body.classList.add('light');
 if(document.documentElement.dataset.shushiOpenRacing==='yes')page=2;
 render();
